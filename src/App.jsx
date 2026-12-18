@@ -20,12 +20,23 @@ import {
   getSubjectAttendance,
   getWeeklyAttendance,
 } from './services/attendanceService'
+import {
+  getAvailableHeadcountDates,
+  getDailyHeadcountTrend,
+  getHeadcountByDate,
+} from './services/headcountService'
 
 const DEFAULT_STUDENT_ID = 'STU2026001'
 
 export default function App() {
   const allStudents = useMemo(() => getAllStudents(), [])
   const availableSemesters = useMemo(() => getAvailableSemesters(), [])
+  const headcountTrend = useMemo(() => getDailyHeadcountTrend(), [])
+  const headcountDates = useMemo(() => getAvailableHeadcountDates(), [])
+
+  const [selectedHeadcountDate, setSelectedHeadcountDate] = useState(
+    () => headcountDates[0] || ''
+  )
 
   const [activeSection, setActiveSection] = useState('dashboard')
   const [isParentView, setIsParentView] = useState(false)
@@ -161,6 +172,11 @@ export default function App() {
     return getStudentAcademicSummary(studentId, selectedSemester)
   }, [studentId, selectedSemester])
 
+  const selectedHeadcount = useMemo(
+    () => getHeadcountByDate(selectedHeadcountDate),
+    [selectedHeadcountDate]
+  )
+
   const events = useMemo(() => {
     if (!studentId) return []
     return getStudentEvents(studentId)
@@ -247,6 +263,10 @@ export default function App() {
               examRows={examRows}
               academicSummary={academicSummary}
               events={events}
+              headcountTrend={headcountTrend}
+              selectedHeadcount={selectedHeadcount}
+              headcountDates={headcountDates}
+              onHeadcountDateChange={setSelectedHeadcountDate}
               onOpenSearch={() => setActiveSection('search')}
             />
           )}

@@ -5,6 +5,7 @@ import AttendanceSummary from '../components/AttendanceSummary'
 import SubjectAttendance from '../components/SubjectAttendance'
 import ExaminationTable from '../components/ExaminationTable'
 import EventsTable from '../components/EventsTable'
+import HeadcountOverview from '../components/HeadcountOverview'
 import { getAttendanceTone } from '../utils/calculations'
 
 function EmptyStudentState({ onOpenSearch }) {
@@ -50,6 +51,10 @@ export default function StudentDetails({
   examRows,
   academicSummary,
   events,
+  headcountTrend,
+  selectedHeadcount,
+  headcountDates,
+  onHeadcountDateChange,
   onExitParentView,
   onOpenSearch,
 }) {
@@ -289,6 +294,18 @@ export default function StudentDetails({
           </div>
         </section>
       </div>
+    )
+  }
+
+  // Campus-wide Headcount View (800 students across all sections)
+  if (mode === 'headcount') {
+    return (
+      <HeadcountOverview
+        trend={headcountTrend}
+        selectedRecord={selectedHeadcount}
+        availableDates={headcountDates}
+        onSelectDate={onHeadcountDateChange}
+      />
     )
   }
 

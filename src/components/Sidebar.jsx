@@ -2,6 +2,7 @@ import {
   LayoutDashboard,
   Search,
   CalendarCheck,
+  Users,
   FileSpreadsheet,
   Award,
   X,
@@ -11,6 +12,7 @@ const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'search', label: 'Student Search', icon: Search },
   { id: 'attendance', label: 'Attendance', icon: CalendarCheck },
+  { id: 'headcount', label: 'Headcount', icon: Users },
   { id: 'examinations', label: 'Examination Results', icon: FileSpreadsheet },
   { id: 'events', label: 'Events & Activities', icon: Award },
 ]

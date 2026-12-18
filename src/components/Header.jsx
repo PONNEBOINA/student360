@@ -4,6 +4,7 @@ const SECTION_TITLES = {
   dashboard: 'MRU – Student Performance Portal',
   search: 'Student Search',
   attendance: 'Attendance Overview',
+  headcount: 'Campus Headcount',
   examinations: 'Examination Results',
   events: 'Events & Activities',
 }
@@ -31,7 +32,7 @@ export default function Header({
           <h1 className="truncate text-base font-semibold tracking-tight text-slate-900 sm:text-lg">
             {title}
           </h1>
-          {selectedStudent && activeSection !== 'dashboard' && (
+          {selectedStudent && activeSection !== 'dashboard' && activeSection !== 'headcount' && (
             <p className="truncate text-xs text-slate-500">
               {selectedStudent.name} ·{' '}
               <span className="tabular-nums">{selectedStudent.studentId}</span> ·{' '}
